@@ -1,0 +1,107 @@
+.immersive-translate-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 2147483647;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: #166534;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26);
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  font: 700 18px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+
+.immersive-translate-widget:hover {
+  background: #15803d;
+}
+
+.immersive-translate-widget:active {
+  cursor: grabbing;
+}
+
+.immersive-translate-widget[data-active="true"] {
+  background: #0f766e;
+}
+
+.immersive-translate-widget[data-loading="true"] {
+  cursor: progress;
+}
+
+.immersive-translate-widget[data-loading="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 3px solid rgba(255, 255, 255, 0.38);
+  border-top-color: #facc15;
+  border-radius: 50%;
+  animation: immersiveTranslateSpin 0.8s linear infinite;
+}
+
+.immersive-translate-text {
+  margin: 0.35em 0 0.55em;
+  padding: 0.48em 0.65em;
+  border-left: 3px solid #0f766e;
+  background: rgba(15, 118, 110, 0.08);
+  color: #14532d;
+  font: 400 0.95em/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+.immersive-translate-text[data-error="true"] {
+  border-left-color: #b91c1c;
+  background: rgba(185, 28, 28, 0.08);
+  color: #7f1d1d;
+}
+
+.immersive-meeting-translation {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 2147483646;
+  width: min(840px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid rgba(15, 118, 110, 0.45);
+  border-radius: 8px;
+  background: rgba(248, 250, 252, 0.94);
+  color: #102a2a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26);
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.immersive-meeting-source {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.immersive-meeting-target {
+  margin-top: 4px;
+  color: #064e3b;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.immersive-meeting-translation[data-error="true"] {
+  border-color: rgba(185, 28, 28, 0.55);
+  background: rgba(254, 242, 242, 0.95);
+}
+
+.immersive-meeting-translation[data-error="true"] .immersive-meeting-target {
+  color: #7f1d1d;
+}
+
+@keyframes immersiveTranslateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
